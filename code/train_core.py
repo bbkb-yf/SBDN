@@ -43,6 +43,10 @@ def stage_evaluation(models, loader, args, iteration, folder, best, phase, *, wr
         for domain, metrics in record['domains'].items():
             for metric in ('cup_dice', 'disc_dice', 'mean_dice'):
                 writer.add_scalar(f'Test/domain_{domain}/{metric}', metrics[metric], iteration)
+        score = record['domain_equal_mean_dice']
+        if record['test_used_for_selection'] and score > best:
+            args.save_fundus_best(models, record)
+            return score
         return best
     return evaluate_pair(models, loader, args, iteration, folder, best, phase, writer=writer)
 
@@ -328,8 +332,8 @@ def train(args, pre_snapshot_path, snapshot_path, models, load_net,
     max_iterations = args.max_iterations
     device = f"cuda:{args.device}"
 
-    pre_trained_model1 = os.path.join(pre_snapshot_path, f'{args.model}_{args.checkpoint_kind}_model1.pth')
-    pre_trained_model2 = os.path.join(pre_snapshot_path, f'{args.model}_{args.checkpoint_kind}_model2.pth')
+    pre_trained_model1 = os.path.join(pre_snapshot_path, f'{args.model}_{args.pre_checkpoint_kind}_model1.pth')
+    pre_trained_model2 = os.path.join(pre_snapshot_path, f'{args.model}_{args.pre_checkpoint_kind}_model2.pth')
 
     model1, model2 = (model.to(device) for model in models)
     teacher_samples = sampled_pair if args.encoder_reuse else sample_full_pair

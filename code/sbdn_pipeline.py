@@ -78,6 +78,21 @@ def train_stage(args, phase, folder, horizon, config, cases, read_slice, stage_m
         return dict(full_state_path=str(path), full_state_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                     priors_optimizer_rng_saved=True)
 
+    def save_fundus_best(models, record):
+        iteration = record['iteration']
+        files = []
+        for index, model in enumerate(models, 1):
+            path = folder / f'unetBNN_stu_best_model{index}.pth'
+            temporary = path.with_suffix('.pth.tmp')
+            torch.save(model.state_dict(), temporary)
+            temporary.replace(path)
+            files.append(dict(network=index, path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        pair = dict(record, dice=record['domain_equal_mean_dice'], selected_layers=active(models[0]),
+                    beta=beta(models[0]), checkpoints=files, checkpoint_selection=config['self_checkpoint_selection'])
+        pair.update(on_best(models, iteration, folder))
+        write(folder / 'best_pair.json', pair)
+        logging.info('Fundus best pair at step %d, test Dice %.6f', iteration, pair['dice'])
+
     def select_layers(models, optimizers, iteration, loader):
         for optimizer in optimizers:
             for group in optimizer.param_groups:
@@ -115,11 +130,16 @@ def train_stage(args, phase, folder, horizon, config, cases, read_slice, stage_m
     if args.test_monitor is None:
         args.on_best = on_best
         (folder / 'before_switch').mkdir()
+    elif phase == 'self_train':
+        args.save_fundus_best = save_fundus_best
+        logging.warning('Fundus self-training selects checkpoints on the test split. Scores are selection metrics.')
     with training_log(folder / 'log.txt'):
         logging.info('Starting %s for %d iterations', phase, horizon)
         train(select_layers)
-    if args.checkpoint_kind == 'final':
-        pair = save_final_pair(folder, stage_models, horizon, phase, config)
+    if args.test_monitor is not None:
+        final_pair = save_final_pair(folder, stage_models, horizon, phase, config)
+    if args.test_monitor is not None and phase == 'bnn_pretrain':
+        pair = final_pair
     else:
         pair = json.loads((folder / 'best_pair.json').read_text(encoding='utf-8'))
     assert len(pair['selected_layers']) == TOP_K
@@ -213,7 +233,7 @@ def run_training(args):
     args.pretrain_cutmix_probability = 0.5 if promise else 1.0
     args.cutmix_ratio = 0.3 if promise else 0.7
     args.encoder_reuse = args.dataset == 'MM' and args.mode == 'full'
-    args.checkpoint_kind = 'final' if fundus else 'best'
+    args.pre_checkpoint_kind = 'final' if fundus else 'best'
     args.kl_weight = 1e-5
     args.dynamic_interval = args.taylor_interval
     args.stability_iteration = -1
@@ -233,11 +253,14 @@ def run_training(args):
                   self_prior='moment-matched Student-t, own-posterior EMA .999',
                   top_k=TOP_K, candidate_layers=CANDIDATES, volume_batched_validation=not fundus,
                   cudnn_benchmark=True, persistent_workers=args.num_workers > 0,
-                  checkpoint_selection='fixed final iteration' if fundus else 'source validation Dice',
-                  test_used_for_selection=False, normalization='GroupNorm(8)' if fundus else 'BatchNorm')
+                  checkpoint_selection='pretraining last, self-training best test Dice' if fundus else 'source validation Dice',
+                  test_used_for_selection=fundus, normalization='GroupNorm(8)' if fundus else 'BatchNorm')
     if fundus:
         from utils.fundus_test import MC_SAMPLES
-        config.update(test_samples_per_network=MC_SAMPLES, test_interval=args.validation_interval)
+        config.update(test_samples_per_network=MC_SAMPLES, test_interval=args.validation_interval,
+                      pre_checkpoint_selection='fixed final iteration',
+                      self_checkpoint_selection='highest four-domain mean test Dice (cup and whole disc)',
+                      pre_test_used_for_selection=False, self_test_used_for_selection=True)
     write(root / 'config.json', config)
 
     def phase(name):
@@ -307,9 +330,11 @@ def run_training(args):
                                                            load_pretrained, initialize_self_training, callback))
         result = dict(mode=args.mode, rank=args.rank, seed=args.seed, dataset=args.dataset, labeled=args.labelnum,
                       pre_iterations=args.pre_iterations, self_iterations=args.max_iterations,
-                      checkpoint_selection=config['checkpoint_selection'], test_used_for_selection=False)
+                      checkpoint_selection=config['checkpoint_selection'], test_used_for_selection=fundus)
         if fundus:
-            result.update(pre_final_iteration=pair['iteration'], self_final_iteration=ssl_pair['iteration'])
+            result.update(pre_final_iteration=pair['iteration'], self_final_iteration=args.max_iterations,
+                          self_best_iteration=ssl_pair['iteration'], self_best_test_dice=ssl_pair['dice'],
+                          pre_test_used_for_selection=False, self_test_used_for_selection=True)
         else:
             result.update(pre_best_iteration=pair['iteration'], self_best_iteration=ssl_pair['iteration'])
         write(root / 'TRAINING_COMPLETE.json', result)

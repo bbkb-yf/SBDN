@@ -1,4 +1,4 @@
-"""Read-only, four-domain test monitoring with five MC passes per network."""
+"""Four-domain Fundus evaluation with five MC passes per network."""
 
 from collections import defaultdict
 import logging
@@ -81,7 +81,7 @@ class FundusMonitor:
         record = dict(iteration=iteration, phase=phase, images=len(cases), domains=domains,
                       domain_equal_mean_dice=aggregate, mc_samples_per_network=MC_SAMPLES,
                       fusion='pixelwise lower predictive variance', seed=TEST_SEED,
-                      test_used_for_selection=False)
+                      test_used_for_selection=phase == 'self_train')
         append(Path(folder) / 'test_history.jsonl', record)
         logging.info('%s iteration %d Fundus test domain-equal Dice %.6f (MC%d per network)',
                      phase, iteration, aggregate, MC_SAMPLES)
