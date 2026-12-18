@@ -106,3 +106,48 @@ python code/Fundus_SBDN_train.py --root_path /path/to/Fundus --exp SBDN_smoke --
 ```
 
 Run `python code/ACDC_SBDN_train.py --help` for the full argument list.
+
+## Test
+
+Use the training run directory containing `config.json` and `self_train/`. The evaluator reads the source dataset, model mode and LoRA rank from the config, verifies both SHA-256 checksums and restores the selected layers. It uses the paired **best** self-training weights by default. For Fundus, use `--checkpoint final` to evaluate the last pair instead.
+
+```bash
+python code/ACDC_SBDN_test.py --run_dir models/SBDN/ACDC_SBDN_3_labeled_1337 --root_path /path/to/ACDC --gpu 0
+python code/MM_SBDN_test.py --run_dir models/SBDN/MM_SBDN_4_labeled_1337 --root_path /path/to/MM --gpu 0
+python code/PROMISE12_SBDN_test.py --run_dir models/SBDN/PROMISE12_SBDN_7_labeled_1337 --root_path /path/to/PROMISE12 --gpu 0
+python code/Fundus_SBDN_test.py --run_dir models/SBDN/Fundus_SBDN_20_labeled_1337 --root_path /path/to/Fundus --gpu 0
+```
+
+All test commands draw **five samples per network** (MC5). Each draw processes a complete MRI volume as a batch of slices or up to 12 Fundus images. At each pixel, the network with lower class-averaged predictive variance supplies the argmax of its mean softmax probabilities. Equal variances select network 1 for MRI and a seeded random choice for Fundus. The default test seed is 99142. Training and MRI checkpoint validation use MC3.
+
+### Cross-domain cardiac MRI
+
+Point `--root_path` at the target dataset. Use an ACDC run for MM, SCD or YORK and an MM run for ACDC, SCD or YORK. The first example uses a rank-16 LoRA run.
+
+```bash
+python code/CrossDomain_SBDN_test.py --run_dir models/SBDN/ACDC_SBDN_3_labeled_1337_lora_r16 --target MM --root_path /path/to/MM --gpu 0
+python code/CrossDomain_SBDN_test.py --run_dir models/SBDN/MM_SBDN_4_labeled_1337 --target ACDC --root_path /path/to/ACDC --gpu 0
+python code/CrossDomain_SBDN_test.py --run_dir models/SBDN/ACDC_SBDN_3_labeled_1337 --target SCD --root_path /path/to/SCD --gpu 0
+python code/CrossDomain_SBDN_test.py --run_dir models/SBDN/ACDC_SBDN_3_labeled_1337 --target YORK --root_path /path/to/YORK --gpu 0
+```
+
+Test readers use the bundled `data_split/` manifests. The paths below are relative to the target root. Class IDs start at 1 in the order shown, with 0 for background. Predictions are remapped by anatomy and classes absent from the target are mapped to background.
+
+| Target | Prepared inputs | Foreground classes |
+| --- | --- | --- |
+| ACDC | 40 volumes in `data/<id>.h5` with `image` and `label` in Z,H,W order | RV, myocardium, LV |
+| MM | 102 volumes in `<vendor>/<phase>/test_image/*.npy` and `test_label/*.npy`. Images are divided by 255. | LV, myocardium, RV |
+| PROMISE12 | 10 volumes in `data/<id>.h5` with the same keys as ACDC | Prostate |
+| SCD | 90 prepared volumes in `gp/<phase>/<split>_image/*.npy` and `<split>_label/*.npy`. Use normalized images and positive LV masks. | LV |
+| YORK | 66 stacks of ordered `gp/<phase>/<split>/*.npz` slices with 2D `img` and `seg` arrays. Images are min-max normalized per slice. | Myocardium, LV |
+| Fundus | 271 test ROIs as described above. Saved masks use 1 for rim and 2 for cup. | Cup, whole disc including cup |
+
+SCD and YORK use all annotated phases across the prepared train, val and test folders as external targets. Their manifests contain relative paths only.
+
+### Results
+
+Each invocation creates a fresh folder under `<run_dir>/evaluation/` or uses a new directory specified by `--output_dir`. Add `--save_predictions` to write target-space NPY masks. Use `--limit 1` for one case per domain as a smoke check, or replace `--gpu 0` with `--cpu` for CPU inference.
+
+- `cases.jsonl` contains per-case scores by structure and their mean, using raw predictions.
+- `summary.json` contains domain means and their equal-weight average. MM also reports equal-vendor averages for A/B and C/D.
+- DSC and IoU are fractions. HD95, directed ASD (prediction to reference) and symmetric ASSD use voxels for MRI and pixels on the 256×256 grid for Fundus. If either mask is empty, both overlaps are zero and all distances equal the grid diagonal between voxel centers.

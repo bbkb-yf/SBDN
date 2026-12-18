@@ -7,23 +7,16 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from utils.mc_inference import MC_SAMPLES, fused_prediction
 from utils.run_state import append, restore, rng
 
 
-MC_SAMPLES = 5
 TEST_SEED = 99142
 
 
-def fused_prediction(models, images):
-    samples = [torch.stack([model(images, sample=True).softmax(dim=1) for _ in range(MC_SAMPLES)])
-               for model in models]
-    predictions = [sample.mean(dim=0).argmax(dim=1) for sample in samples]
-    u1, u2 = [sample.var(dim=0, unbiased=True).mean(dim=1) for sample in samples]
-    ties = u1 == u2
-    choose_first = u1 < u2
-    if ties.any():
-        choose_first = torch.where(ties, torch.rand_like(u1) < 0.5, choose_first)
-    return torch.where(choose_first, predictions[0], predictions[1])
+def fundus_image_tensor(data, name):
+    image = data.read_image(name).transpose(2, 0, 1) * 2 - 1
+    return torch.from_numpy(image.copy())
 
 
 def dice(prediction, target):
@@ -43,9 +36,7 @@ class FundusMonitor:
             self.cache = []
             for domain, names in self.data.test.items():
                 for name in names[:self.limit or None]:
-                    image = self.data.read_image(name).transpose(2, 0, 1) * 2 - 1
-                    target = self.data.read_mask(name)
-                    self.cache.append((domain, torch.from_numpy(image.copy()), target))
+                    self.cache.append((domain, fundus_image_tensor(self.data, name), self.data.read_mask(name)))
         return self.cache
 
     @torch.no_grad()
@@ -63,7 +54,7 @@ class FundusMonitor:
             for start in range(0, len(cases), self.batch_size):
                 group = cases[start:start + self.batch_size]
                 images = torch.stack([image for _, image, _ in group]).to(device)
-                masks = fused_prediction(models, images).cpu().numpy()
+                masks = fused_prediction(models, images, random_ties=True).cpu().numpy()
                 for prediction, (domain, _, target) in zip(masks, group):
                     rows[domain].append((dice(prediction == 2, target == 0), dice(prediction > 0, target <= 128)))
             domains = {}

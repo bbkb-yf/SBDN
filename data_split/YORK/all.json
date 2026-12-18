@@ -1,0 +1,592 @@
+{
+  "10_ED_frame18": [
+    "gp/ED/test/10-18-2.npz",
+    "gp/ED/test/10-18-3.npz",
+    "gp/ED/test/10-18-4.npz",
+    "gp/ED/test/10-18-5.npz",
+    "gp/ED/test/10-18-6.npz",
+    "gp/ED/test/10-18-7.npz",
+    "gp/ED/test/10-18-8.npz"
+  ],
+  "11_ED_frame19": [
+    "gp/ED/test/11-19-3.npz",
+    "gp/ED/test/11-19-4.npz",
+    "gp/ED/test/11-19-5.npz",
+    "gp/ED/test/11-19-6.npz",
+    "gp/ED/test/11-19-7.npz",
+    "gp/ED/test/11-19-8.npz",
+    "gp/ED/test/11-19-9.npz"
+  ],
+  "2_ED_frame18": [
+    "gp/ED/test/2-18-3.npz",
+    "gp/ED/test/2-18-4.npz",
+    "gp/ED/test/2-18-5.npz",
+    "gp/ED/test/2-18-6.npz",
+    "gp/ED/test/2-18-7.npz",
+    "gp/ED/test/2-18-8.npz",
+    "gp/ED/test/2-18-9.npz",
+    "gp/ED/test/2-18-10.npz"
+  ],
+  "5_ED_frame18": [
+    "gp/ED/test/5-18-3.npz",
+    "gp/ED/test/5-18-4.npz",
+    "gp/ED/test/5-18-5.npz",
+    "gp/ED/test/5-18-6.npz",
+    "gp/ED/test/5-18-7.npz",
+    "gp/ED/test/5-18-8.npz",
+    "gp/ED/test/5-18-9.npz"
+  ],
+  "8_ED_frame19": [
+    "gp/ED/test/8-19-3.npz",
+    "gp/ED/test/8-19-4.npz",
+    "gp/ED/test/8-19-5.npz",
+    "gp/ED/test/8-19-6.npz",
+    "gp/ED/test/8-19-7.npz",
+    "gp/ED/test/8-19-8.npz",
+    "gp/ED/test/8-19-9.npz",
+    "gp/ED/test/8-19-10.npz"
+  ],
+  "10_ES_frame7": [
+    "gp/ES/test/10-7-2.npz",
+    "gp/ES/test/10-7-3.npz",
+    "gp/ES/test/10-7-4.npz",
+    "gp/ES/test/10-7-5.npz",
+    "gp/ES/test/10-7-6.npz",
+    "gp/ES/test/10-7-7.npz",
+    "gp/ES/test/10-7-8.npz"
+  ],
+  "11_ES_frame6": [
+    "gp/ES/test/11-6-3.npz",
+    "gp/ES/test/11-6-4.npz",
+    "gp/ES/test/11-6-5.npz",
+    "gp/ES/test/11-6-6.npz",
+    "gp/ES/test/11-6-7.npz",
+    "gp/ES/test/11-6-8.npz",
+    "gp/ES/test/11-6-9.npz"
+  ],
+  "2_ES_frame6": [
+    "gp/ES/test/2-6-3.npz",
+    "gp/ES/test/2-6-4.npz",
+    "gp/ES/test/2-6-5.npz",
+    "gp/ES/test/2-6-6.npz",
+    "gp/ES/test/2-6-7.npz",
+    "gp/ES/test/2-6-8.npz",
+    "gp/ES/test/2-6-9.npz",
+    "gp/ES/test/2-6-10.npz"
+  ],
+  "5_ES_frame7": [
+    "gp/ES/test/5-7-3.npz",
+    "gp/ES/test/5-7-4.npz",
+    "gp/ES/test/5-7-5.npz",
+    "gp/ES/test/5-7-6.npz",
+    "gp/ES/test/5-7-7.npz",
+    "gp/ES/test/5-7-8.npz",
+    "gp/ES/test/5-7-9.npz"
+  ],
+  "8_ES_frame7": [
+    "gp/ES/test/8-7-3.npz",
+    "gp/ES/test/8-7-4.npz",
+    "gp/ES/test/8-7-5.npz",
+    "gp/ES/test/8-7-6.npz",
+    "gp/ES/test/8-7-7.npz",
+    "gp/ES/test/8-7-8.npz",
+    "gp/ES/test/8-7-9.npz",
+    "gp/ES/test/8-7-10.npz"
+  ],
+  "1_ED_frame18": [
+    "gp/ED/train/1-18-2.npz",
+    "gp/ED/train/1-18-3.npz",
+    "gp/ED/train/1-18-4.npz",
+    "gp/ED/train/1-18-5.npz",
+    "gp/ED/train/1-18-6.npz",
+    "gp/ED/train/1-18-7.npz",
+    "gp/ED/train/1-18-8.npz",
+    "gp/ED/train/1-18-9.npz",
+    "gp/ED/train/1-18-10.npz"
+  ],
+  "12_ED_frame1": [
+    "gp/ED/train/12-1-2.npz",
+    "gp/ED/train/12-1-3.npz",
+    "gp/ED/train/12-1-4.npz",
+    "gp/ED/train/12-1-5.npz",
+    "gp/ED/train/12-1-6.npz",
+    "gp/ED/train/12-1-7.npz"
+  ],
+  "14_ED_frame0": [
+    "gp/ED/train/14-0-3.npz",
+    "gp/ED/train/14-0-4.npz",
+    "gp/ED/train/14-0-5.npz",
+    "gp/ED/train/14-0-6.npz"
+  ],
+  "16_ED_frame18": [
+    "gp/ED/train/16-18-3.npz",
+    "gp/ED/train/16-18-4.npz",
+    "gp/ED/train/16-18-5.npz",
+    "gp/ED/train/16-18-6.npz",
+    "gp/ED/train/16-18-7.npz",
+    "gp/ED/train/16-18-8.npz",
+    "gp/ED/train/16-18-9.npz"
+  ],
+  "17_ED_frame0": [
+    "gp/ED/train/17-0-3.npz",
+    "gp/ED/train/17-0-4.npz",
+    "gp/ED/train/17-0-5.npz",
+    "gp/ED/train/17-0-6.npz"
+  ],
+  "18_ED_frame19": [
+    "gp/ED/train/18-19-3.npz",
+    "gp/ED/train/18-19-4.npz",
+    "gp/ED/train/18-19-5.npz",
+    "gp/ED/train/18-19-6.npz",
+    "gp/ED/train/18-19-7.npz",
+    "gp/ED/train/18-19-8.npz"
+  ],
+  "19_ED_frame0": [
+    "gp/ED/train/19-0-3.npz",
+    "gp/ED/train/19-0-4.npz",
+    "gp/ED/train/19-0-5.npz",
+    "gp/ED/train/19-0-6.npz",
+    "gp/ED/train/19-0-7.npz",
+    "gp/ED/train/19-0-8.npz",
+    "gp/ED/train/19-0-9.npz"
+  ],
+  "20_ED_frame19": [
+    "gp/ED/train/20-19-4.npz",
+    "gp/ED/train/20-19-5.npz",
+    "gp/ED/train/20-19-6.npz",
+    "gp/ED/train/20-19-7.npz",
+    "gp/ED/train/20-19-8.npz"
+  ],
+  "23_ED_frame18": [
+    "gp/ED/train/23-18-2.npz",
+    "gp/ED/train/23-18-3.npz",
+    "gp/ED/train/23-18-4.npz",
+    "gp/ED/train/23-18-5.npz",
+    "gp/ED/train/23-18-6.npz",
+    "gp/ED/train/23-18-7.npz"
+  ],
+  "24_ED_frame0": [
+    "gp/ED/train/24-0-3.npz",
+    "gp/ED/train/24-0-4.npz",
+    "gp/ED/train/24-0-5.npz",
+    "gp/ED/train/24-0-6.npz",
+    "gp/ED/train/24-0-7.npz",
+    "gp/ED/train/24-0-8.npz"
+  ],
+  "25_ED_frame18": [
+    "gp/ED/train/25-18-4.npz",
+    "gp/ED/train/25-18-5.npz",
+    "gp/ED/train/25-18-6.npz",
+    "gp/ED/train/25-18-7.npz",
+    "gp/ED/train/25-18-8.npz",
+    "gp/ED/train/25-18-9.npz",
+    "gp/ED/train/25-18-10.npz"
+  ],
+  "26_ED_frame19": [
+    "gp/ED/train/26-19-3.npz",
+    "gp/ED/train/26-19-4.npz",
+    "gp/ED/train/26-19-5.npz",
+    "gp/ED/train/26-19-6.npz",
+    "gp/ED/train/26-19-7.npz",
+    "gp/ED/train/26-19-8.npz",
+    "gp/ED/train/26-19-9.npz",
+    "gp/ED/train/26-19-10.npz"
+  ],
+  "27_ED_frame18": [
+    "gp/ED/train/27-18-3.npz",
+    "gp/ED/train/27-18-4.npz",
+    "gp/ED/train/27-18-5.npz",
+    "gp/ED/train/27-18-6.npz",
+    "gp/ED/train/27-18-7.npz",
+    "gp/ED/train/27-18-8.npz",
+    "gp/ED/train/27-18-9.npz"
+  ],
+  "28_ED_frame0": [
+    "gp/ED/train/28-0-1.npz",
+    "gp/ED/train/28-0-2.npz",
+    "gp/ED/train/28-0-3.npz",
+    "gp/ED/train/28-0-4.npz",
+    "gp/ED/train/28-0-5.npz",
+    "gp/ED/train/28-0-6.npz",
+    "gp/ED/train/28-0-7.npz",
+    "gp/ED/train/28-0-8.npz"
+  ],
+  "29_ED_frame1": [
+    "gp/ED/train/29-1-3.npz",
+    "gp/ED/train/29-1-4.npz",
+    "gp/ED/train/29-1-5.npz",
+    "gp/ED/train/29-1-6.npz",
+    "gp/ED/train/29-1-7.npz",
+    "gp/ED/train/29-1-8.npz",
+    "gp/ED/train/29-1-9.npz",
+    "gp/ED/train/29-1-10.npz"
+  ],
+  "30_ED_frame17": [
+    "gp/ED/train/30-17-4.npz",
+    "gp/ED/train/30-17-5.npz",
+    "gp/ED/train/30-17-6.npz",
+    "gp/ED/train/30-17-7.npz",
+    "gp/ED/train/30-17-8.npz",
+    "gp/ED/train/30-17-9.npz",
+    "gp/ED/train/30-17-10.npz",
+    "gp/ED/train/30-17-11.npz"
+  ],
+  "3_ED_frame18": [
+    "gp/ED/train/3-18-1.npz",
+    "gp/ED/train/3-18-2.npz",
+    "gp/ED/train/3-18-3.npz",
+    "gp/ED/train/3-18-4.npz",
+    "gp/ED/train/3-18-5.npz",
+    "gp/ED/train/3-18-6.npz",
+    "gp/ED/train/3-18-7.npz"
+  ],
+  "32_ED_frame0": [
+    "gp/ED/train/32-0-3.npz",
+    "gp/ED/train/32-0-4.npz",
+    "gp/ED/train/32-0-5.npz",
+    "gp/ED/train/32-0-6.npz",
+    "gp/ED/train/32-0-7.npz",
+    "gp/ED/train/32-0-8.npz",
+    "gp/ED/train/32-0-9.npz",
+    "gp/ED/train/32-0-10.npz"
+  ],
+  "33_ED_frame19": [
+    "gp/ED/train/33-19-3.npz",
+    "gp/ED/train/33-19-4.npz",
+    "gp/ED/train/33-19-5.npz",
+    "gp/ED/train/33-19-6.npz",
+    "gp/ED/train/33-19-7.npz",
+    "gp/ED/train/33-19-8.npz",
+    "gp/ED/train/33-19-9.npz"
+  ],
+  "4_ED_frame17": [
+    "gp/ED/train/4-17-3.npz",
+    "gp/ED/train/4-17-4.npz",
+    "gp/ED/train/4-17-5.npz",
+    "gp/ED/train/4-17-6.npz",
+    "gp/ED/train/4-17-7.npz",
+    "gp/ED/train/4-17-8.npz",
+    "gp/ED/train/4-17-9.npz"
+  ],
+  "6_ED_frame0": [
+    "gp/ED/train/6-0-3.npz",
+    "gp/ED/train/6-0-4.npz",
+    "gp/ED/train/6-0-5.npz",
+    "gp/ED/train/6-0-6.npz",
+    "gp/ED/train/6-0-7.npz",
+    "gp/ED/train/6-0-8.npz",
+    "gp/ED/train/6-0-9.npz"
+  ],
+  "7_ED_frame19": [
+    "gp/ED/train/7-19-3.npz",
+    "gp/ED/train/7-19-4.npz",
+    "gp/ED/train/7-19-5.npz",
+    "gp/ED/train/7-19-6.npz",
+    "gp/ED/train/7-19-7.npz",
+    "gp/ED/train/7-19-8.npz",
+    "gp/ED/train/7-19-9.npz",
+    "gp/ED/train/7-19-10.npz"
+  ],
+  "9_ED_frame19": [
+    "gp/ED/train/9-19-3.npz",
+    "gp/ED/train/9-19-4.npz",
+    "gp/ED/train/9-19-5.npz",
+    "gp/ED/train/9-19-6.npz",
+    "gp/ED/train/9-19-7.npz",
+    "gp/ED/train/9-19-8.npz",
+    "gp/ED/train/9-19-9.npz",
+    "gp/ED/train/9-19-10.npz",
+    "gp/ED/train/9-19-11.npz"
+  ],
+  "13_ED_frame19": [
+    "gp/ED/val/13-19-4.npz",
+    "gp/ED/val/13-19-5.npz",
+    "gp/ED/val/13-19-6.npz",
+    "gp/ED/val/13-19-7.npz",
+    "gp/ED/val/13-19-8.npz",
+    "gp/ED/val/13-19-9.npz"
+  ],
+  "15_ED_frame0": [
+    "gp/ED/val/15-0-3.npz",
+    "gp/ED/val/15-0-4.npz",
+    "gp/ED/val/15-0-5.npz",
+    "gp/ED/val/15-0-6.npz",
+    "gp/ED/val/15-0-7.npz",
+    "gp/ED/val/15-0-8.npz"
+  ],
+  "21_ED_frame0": [
+    "gp/ED/val/21-0-4.npz",
+    "gp/ED/val/21-0-5.npz",
+    "gp/ED/val/21-0-6.npz",
+    "gp/ED/val/21-0-7.npz",
+    "gp/ED/val/21-0-8.npz",
+    "gp/ED/val/21-0-9.npz"
+  ],
+  "22_ED_frame19": [
+    "gp/ED/val/22-19-4.npz",
+    "gp/ED/val/22-19-5.npz",
+    "gp/ED/val/22-19-6.npz",
+    "gp/ED/val/22-19-7.npz",
+    "gp/ED/val/22-19-8.npz",
+    "gp/ED/val/22-19-9.npz"
+  ],
+  "31_ED_frame0": [
+    "gp/ED/val/31-0-3.npz",
+    "gp/ED/val/31-0-4.npz",
+    "gp/ED/val/31-0-5.npz",
+    "gp/ED/val/31-0-6.npz",
+    "gp/ED/val/31-0-7.npz",
+    "gp/ED/val/31-0-8.npz",
+    "gp/ED/val/31-0-9.npz",
+    "gp/ED/val/31-0-10.npz",
+    "gp/ED/val/31-0-11.npz"
+  ],
+  "12_ES_frame11": [
+    "gp/ES/train/12-11-2.npz",
+    "gp/ES/train/12-11-3.npz",
+    "gp/ES/train/12-11-4.npz",
+    "gp/ES/train/12-11-5.npz",
+    "gp/ES/train/12-11-6.npz",
+    "gp/ES/train/12-11-7.npz"
+  ],
+  "14_ES_frame6": [
+    "gp/ES/train/14-6-3.npz",
+    "gp/ES/train/14-6-4.npz",
+    "gp/ES/train/14-6-5.npz",
+    "gp/ES/train/14-6-6.npz"
+  ],
+  "16_ES_frame7": [
+    "gp/ES/train/16-7-3.npz",
+    "gp/ES/train/16-7-4.npz",
+    "gp/ES/train/16-7-5.npz",
+    "gp/ES/train/16-7-6.npz",
+    "gp/ES/train/16-7-7.npz",
+    "gp/ES/train/16-7-8.npz",
+    "gp/ES/train/16-7-9.npz"
+  ],
+  "1_ES_frame7": [
+    "gp/ES/train/1-7-2.npz",
+    "gp/ES/train/1-7-3.npz",
+    "gp/ES/train/1-7-4.npz",
+    "gp/ES/train/1-7-5.npz",
+    "gp/ES/train/1-7-6.npz",
+    "gp/ES/train/1-7-7.npz",
+    "gp/ES/train/1-7-8.npz",
+    "gp/ES/train/1-7-9.npz",
+    "gp/ES/train/1-7-10.npz"
+  ],
+  "17_ES_frame10": [
+    "gp/ES/train/17-10-3.npz",
+    "gp/ES/train/17-10-4.npz",
+    "gp/ES/train/17-10-5.npz",
+    "gp/ES/train/17-10-6.npz"
+  ],
+  "18_ES_frame9": [
+    "gp/ES/train/18-9-3.npz",
+    "gp/ES/train/18-9-4.npz",
+    "gp/ES/train/18-9-5.npz",
+    "gp/ES/train/18-9-6.npz",
+    "gp/ES/train/18-9-7.npz",
+    "gp/ES/train/18-9-8.npz"
+  ],
+  "19_ES_frame9": [
+    "gp/ES/train/19-9-3.npz",
+    "gp/ES/train/19-9-4.npz",
+    "gp/ES/train/19-9-5.npz",
+    "gp/ES/train/19-9-6.npz",
+    "gp/ES/train/19-9-7.npz",
+    "gp/ES/train/19-9-8.npz",
+    "gp/ES/train/19-9-9.npz"
+  ],
+  "20_ES_frame10": [
+    "gp/ES/train/20-10-4.npz",
+    "gp/ES/train/20-10-5.npz",
+    "gp/ES/train/20-10-6.npz",
+    "gp/ES/train/20-10-7.npz",
+    "gp/ES/train/20-10-8.npz"
+  ],
+  "23_ES_frame6": [
+    "gp/ES/train/23-6-2.npz",
+    "gp/ES/train/23-6-3.npz",
+    "gp/ES/train/23-6-4.npz",
+    "gp/ES/train/23-6-5.npz",
+    "gp/ES/train/23-6-6.npz",
+    "gp/ES/train/23-6-7.npz"
+  ],
+  "24_ES_frame8": [
+    "gp/ES/train/24-8-3.npz",
+    "gp/ES/train/24-8-4.npz",
+    "gp/ES/train/24-8-5.npz",
+    "gp/ES/train/24-8-6.npz",
+    "gp/ES/train/24-8-7.npz",
+    "gp/ES/train/24-8-8.npz"
+  ],
+  "25_ES_frame9": [
+    "gp/ES/train/25-9-4.npz",
+    "gp/ES/train/25-9-5.npz",
+    "gp/ES/train/25-9-6.npz",
+    "gp/ES/train/25-9-7.npz",
+    "gp/ES/train/25-9-8.npz",
+    "gp/ES/train/25-9-9.npz",
+    "gp/ES/train/25-9-10.npz"
+  ],
+  "26_ES_frame8": [
+    "gp/ES/train/26-8-3.npz",
+    "gp/ES/train/26-8-4.npz",
+    "gp/ES/train/26-8-5.npz",
+    "gp/ES/train/26-8-6.npz",
+    "gp/ES/train/26-8-7.npz",
+    "gp/ES/train/26-8-8.npz",
+    "gp/ES/train/26-8-9.npz",
+    "gp/ES/train/26-8-10.npz"
+  ],
+  "27_ES_frame7": [
+    "gp/ES/train/27-7-3.npz",
+    "gp/ES/train/27-7-4.npz",
+    "gp/ES/train/27-7-5.npz",
+    "gp/ES/train/27-7-6.npz",
+    "gp/ES/train/27-7-7.npz",
+    "gp/ES/train/27-7-8.npz",
+    "gp/ES/train/27-7-9.npz"
+  ],
+  "28_ES_frame8": [
+    "gp/ES/train/28-8-1.npz",
+    "gp/ES/train/28-8-2.npz",
+    "gp/ES/train/28-8-3.npz",
+    "gp/ES/train/28-8-4.npz",
+    "gp/ES/train/28-8-5.npz",
+    "gp/ES/train/28-8-6.npz",
+    "gp/ES/train/28-8-7.npz",
+    "gp/ES/train/28-8-8.npz"
+  ],
+  "29_ES_frame9": [
+    "gp/ES/train/29-9-3.npz",
+    "gp/ES/train/29-9-4.npz",
+    "gp/ES/train/29-9-5.npz",
+    "gp/ES/train/29-9-6.npz",
+    "gp/ES/train/29-9-7.npz",
+    "gp/ES/train/29-9-8.npz",
+    "gp/ES/train/29-9-9.npz",
+    "gp/ES/train/29-9-10.npz"
+  ],
+  "30_ES_frame7": [
+    "gp/ES/train/30-7-4.npz",
+    "gp/ES/train/30-7-5.npz",
+    "gp/ES/train/30-7-6.npz",
+    "gp/ES/train/30-7-7.npz",
+    "gp/ES/train/30-7-8.npz",
+    "gp/ES/train/30-7-9.npz",
+    "gp/ES/train/30-7-10.npz",
+    "gp/ES/train/30-7-11.npz"
+  ],
+  "32_ES_frame5": [
+    "gp/ES/train/32-5-3.npz",
+    "gp/ES/train/32-5-4.npz",
+    "gp/ES/train/32-5-5.npz",
+    "gp/ES/train/32-5-6.npz",
+    "gp/ES/train/32-5-7.npz",
+    "gp/ES/train/32-5-8.npz",
+    "gp/ES/train/32-5-9.npz",
+    "gp/ES/train/32-5-10.npz"
+  ],
+  "33_ES_frame5": [
+    "gp/ES/train/33-5-3.npz",
+    "gp/ES/train/33-5-4.npz",
+    "gp/ES/train/33-5-5.npz",
+    "gp/ES/train/33-5-6.npz",
+    "gp/ES/train/33-5-7.npz",
+    "gp/ES/train/33-5-8.npz",
+    "gp/ES/train/33-5-9.npz"
+  ],
+  "3_ES_frame6": [
+    "gp/ES/train/3-6-1.npz",
+    "gp/ES/train/3-6-2.npz",
+    "gp/ES/train/3-6-3.npz",
+    "gp/ES/train/3-6-4.npz",
+    "gp/ES/train/3-6-5.npz",
+    "gp/ES/train/3-6-6.npz",
+    "gp/ES/train/3-6-7.npz"
+  ],
+  "4_ES_frame5": [
+    "gp/ES/train/4-5-3.npz",
+    "gp/ES/train/4-5-4.npz",
+    "gp/ES/train/4-5-5.npz",
+    "gp/ES/train/4-5-6.npz",
+    "gp/ES/train/4-5-7.npz",
+    "gp/ES/train/4-5-8.npz",
+    "gp/ES/train/4-5-9.npz"
+  ],
+  "6_ES_frame7": [
+    "gp/ES/train/6-7-3.npz",
+    "gp/ES/train/6-7-4.npz",
+    "gp/ES/train/6-7-5.npz",
+    "gp/ES/train/6-7-6.npz",
+    "gp/ES/train/6-7-7.npz",
+    "gp/ES/train/6-7-8.npz",
+    "gp/ES/train/6-7-9.npz"
+  ],
+  "7_ES_frame6": [
+    "gp/ES/train/7-6-3.npz",
+    "gp/ES/train/7-6-4.npz",
+    "gp/ES/train/7-6-5.npz",
+    "gp/ES/train/7-6-6.npz",
+    "gp/ES/train/7-6-7.npz",
+    "gp/ES/train/7-6-8.npz",
+    "gp/ES/train/7-6-9.npz",
+    "gp/ES/train/7-6-10.npz"
+  ],
+  "9_ES_frame7": [
+    "gp/ES/train/9-7-3.npz",
+    "gp/ES/train/9-7-4.npz",
+    "gp/ES/train/9-7-5.npz",
+    "gp/ES/train/9-7-6.npz",
+    "gp/ES/train/9-7-7.npz",
+    "gp/ES/train/9-7-8.npz",
+    "gp/ES/train/9-7-9.npz",
+    "gp/ES/train/9-7-10.npz",
+    "gp/ES/train/9-7-11.npz"
+  ],
+  "13_ES_frame8": [
+    "gp/ES/val/13-8-4.npz",
+    "gp/ES/val/13-8-5.npz",
+    "gp/ES/val/13-8-6.npz",
+    "gp/ES/val/13-8-7.npz",
+    "gp/ES/val/13-8-8.npz",
+    "gp/ES/val/13-8-9.npz"
+  ],
+  "15_ES_frame9": [
+    "gp/ES/val/15-9-3.npz",
+    "gp/ES/val/15-9-4.npz",
+    "gp/ES/val/15-9-5.npz",
+    "gp/ES/val/15-9-6.npz",
+    "gp/ES/val/15-9-7.npz",
+    "gp/ES/val/15-9-8.npz"
+  ],
+  "21_ES_frame8": [
+    "gp/ES/val/21-8-4.npz",
+    "gp/ES/val/21-8-5.npz",
+    "gp/ES/val/21-8-6.npz",
+    "gp/ES/val/21-8-7.npz",
+    "gp/ES/val/21-8-8.npz",
+    "gp/ES/val/21-8-9.npz"
+  ],
+  "22_ES_frame6": [
+    "gp/ES/val/22-6-4.npz",
+    "gp/ES/val/22-6-5.npz",
+    "gp/ES/val/22-6-6.npz",
+    "gp/ES/val/22-6-7.npz",
+    "gp/ES/val/22-6-8.npz",
+    "gp/ES/val/22-6-9.npz"
+  ],
+  "31_ES_frame6": [
+    "gp/ES/val/31-6-3.npz",
+    "gp/ES/val/31-6-4.npz",
+    "gp/ES/val/31-6-5.npz",
+    "gp/ES/val/31-6-6.npz",
+    "gp/ES/val/31-6-7.npz",
+    "gp/ES/val/31-6-8.npz",
+    "gp/ES/val/31-6-9.npz",
+    "gp/ES/val/31-6-10.npz",
+    "gp/ES/val/31-6-11.npz"
+  ]
+}
