@@ -231,7 +231,10 @@ def run_training(args):
     args.sample = 3
     args.min_window_size = 56 if promise else 64
     args.pretrain_cutmix_probability = 0.5 if promise else 1.0
-    args.cutmix_ratio = 0.3 if promise else 0.7
+    if args.dataset == 'ACDC' and args.labelnum == 1:
+        args.cutmix_ratio = 0.5
+    else:
+        args.cutmix_ratio = 0.3 if promise else 0.7
     args.encoder_reuse = args.dataset == 'MM' and args.mode == 'full'
     args.pre_checkpoint_kind = 'final' if fundus else 'best'
     args.kl_weight = 1e-5
