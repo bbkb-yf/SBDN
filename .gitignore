@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/data/
+/models/
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.ckpt
+*.nii
+*.nii.gz

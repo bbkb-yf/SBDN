@@ -1,6 +1,6 @@
 # SBDN
 
-This repository provides the full-kernel SBDN training pipeline for ACDC, M&Ms, PROMISE12, and Fundus. The two networks use Student-t posteriors and adapt their Student-t priors during semi-supervised training. Each dataset entry point runs supervised Bayesian pretraining followed by semi-supervised self-training.
+This repository provides the full-kernel and Bayesian LoRA variants of SBDN for ACDC, M&Ms, PROMISE12, and Fundus. The two networks use Student-t posteriors and adapt their Student-t priors during semi-supervised training. Each dataset entry point runs supervised Bayesian pretraining followed by semi-supervised self-training.
 
 ## Code layout
 
@@ -51,6 +51,22 @@ python code/MM_SBDN_train.py --root_path /path/to/MM --gpu 0 --labelnum 4 --seed
 python code/PROMISE12_SBDN_train.py --root_path /path/to/PROMISE12 --gpu 0 --labelnum 7 --seed 1337
 python code/Fundus_SBDN_train.py --root_path /path/to/Fundus --gpu 0 --labelnum 20 --seed 1337
 ```
+
+### Bayesian LoRA
+
+All four training commands default to `--mode full`. Append `--mode lora --rank 16` for the low-rank variant. The default LoRA rank is 16. Use a positive integer such as 8, 16, or 32. Each run uses one rank throughout both stages.
+
+```bash
+python code/ACDC_SBDN_train.py --root_path /path/to/ACDC --gpu 0 --labelnum 3 --seed 1337 --mode lora --rank 16
+```
+
+Both variants start with all 13 decoder candidates active. Every 1,000 steps by default, the two networks average their Taylor scores on labeled training data and select four layers. Self-training inherits the selected layers from pretraining.
+
+In `code/models/lora_model.py`, the effective convolution kernel is `W_base + B @ A` after flattening the input and spatial dimensions. Active layers freeze the base convolution and sample Student-t factors with a moment-matched KL term. Inactive layers train the base convolution and retain their frozen factor means. Taylor scoring uses the effective kernel. The KL weight uses the full-kernel reference count divided by the active factor count, multiplied by 1e-5. M&Ms LoRA runs the encoder on each MC pass.
+
+LoRA run directories end in `_lora_r<rank>`, for example `models/SBDN/ACDC_SBDN_3_labeled_1337_lora_r16/`. Use the mode and rank in `config.json` when loading checkpoints.
+
+### Training settings and outputs
 
 The defaults are 10,000 pretraining steps and 30,000 self-training steps. ACDC, M&Ms, and Fundus use 24 samples per batch at 256×256 (12 labeled). PROMISE12 uses 16 at 224×224 (8 labeled). The output root defaults to `models/`. Set `--exp` or `--output_root` to run again with the same seed and split.
 

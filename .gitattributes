@@ -1,0 +1,4 @@
+data_split/ACDC/*.list text eol=lf
+data_split/MM/*.list -text
+data_split/PROMISE12/*.list -text
+data_split/Fundus/split.json -text

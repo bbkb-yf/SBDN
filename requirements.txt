@@ -1,0 +1,11 @@
+# Install matching CUDA builds of PyTorch and torchvision for your machine first.
+h5py
+matplotlib
+MedPy
+numpy
+opencv-python-headless
+Pillow
+scikit-image
+scipy
+tensorboard
+tqdm
